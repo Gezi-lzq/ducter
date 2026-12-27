@@ -626,3 +626,10 @@ test("back after a restart: on its target it is done; with nobody updating it (a
   await again.step();
   expect(again.plan()!.items.find((i) => i.key === "agent:mac:pi")!.state).toBe("running");
 });
+
+test("the Feishu fork skips only the nightly home binary upgrade", () => {
+  const home = device("local", { home: true, version: "0.1.301+gezi.1", latest: "0.1.302", harnesses: [agent("claude-code", "2.1.319", "2.1.322")] });
+  const devices = [home, device("worker")];
+  expect(offerFrom(devices, { night: true }).offer.map(i => i.key)).toEqual(["ducter:worker", "agent:local:claude-code"]);
+  expect(offerFrom(devices).offer.map(i => i.key)).toContain("ducter:local");
+});

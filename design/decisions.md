@@ -8037,3 +8037,10 @@ person would be asked for each permission once more, for a name they have never 
 - D129's (3) one tiny line on the user's side, D1041's folded long answer, and D722's answer that names its question: superseded by D1167.
 - D967's quote bar and bold answer under a question the stand-in answered, and D1010's bold verdict: superseded by D1168.
 - D1021's one try per Go (a dropped link closed the card as not brought) and its refusal of a task's evidence and scratch: superseded by D1175 (2), (3).
+
+## 2026-12-27: Local fork
+
+| Decision | Detail |
+| --- | --- |
+| Gezi-1 | Preserve both uint64 IDs in D622 with BigInt. A 61-bit LogID stopped decoding before the event method and left a direct message unanswered. Check the wire IDs in ACKs. |
+| Gezi-2 | Keep the home on 0.1.301+gezi.1 during nightly updates until its owner manually upgrades. Keep agent and worker updates available. |

@@ -171,7 +171,9 @@ export function offerFrom(devices: DeviceView[], o: { night?: boolean; at?: stri
       if (n) notNow.push({ device: dv.id, deviceName: dv.name, why: "offline", items: n });
       continue;
     }
-    if (behindDucter && u) {
+    // Keep this home on the Feishu fix until its owner manually upgrades.
+    const pinned = night && dv.home && u?.current === "0.1.301+gezi.1";
+    if (behindDucter && u && !pinned) {
       // The night takes only what updates by itself (D148 (10)); a Mac app is updated by day.
       if (ducterTakes(dv) && !(night && u.how !== "self") && !skip(ducterKey(dv.id), u.latest!)) {
         ducter.push({ key: ducterKey(dv.id), kind: "ducter", device: dv.id, deviceName: dv.name, from: u.current, to: u.latest!, state: "queued", at });
